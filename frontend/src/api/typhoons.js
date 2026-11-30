@@ -92,6 +92,18 @@ async function getData(list_coordinates, database, range, neighbors, model) {
     }
 }
 
+async function askBot(question) {
+    console.log("yow")
+    const res = await fetch(`${API_URL}/chat`, {
+        method: "POST", headers: {
+            'Content-Type': 'application/json'
+        }, body: JSON.stringify({ question })
+    });
+    const data = await res.json();
+    console.log(data)
+    return data;
+}
+
 async function test(coordinates, range) {
     const url = `${API_URL}/test`
     try {
@@ -121,5 +133,6 @@ export {
     getNames,
     getNeighborsWindSpeedAndPressure,
     getData,
+    askBot,
     test,
 };

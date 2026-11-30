@@ -31,7 +31,7 @@ def chatbot(retriever, question):
         Question: {question}
         """
     prompt = ChatPromptTemplate.from_template(template)
-    llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash",temperature=0)
+    llm = ChatGoogleGenerativeAI(model="gemini-3.1-flash-lite",temperature=0)
     chain = prompt | llm | StrOutputParser()
     answer = chain.invoke({"context":docs, "question": question})
     return answer

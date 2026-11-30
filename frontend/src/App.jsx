@@ -2,7 +2,6 @@ import MainMap from "./components/MainMap"
 import { createContext, useState, useRef } from "react"
 import './App.css';
 import RoutePoints from "./components/typhoonPrediction/RoutesForm";
-import NeighborTyphoonCard from "./components/typhoonPrediction/NeighborTyphoonCard";
 import { useQuery } from "@tanstack/react-query";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -12,6 +11,7 @@ import AiChatWidget from "./components/AiChatWidget";
 import HideUI from "./components/utils/HideUi";
 export const TyphoonDataContext = createContext();
 import SliderPkg from 'react-slick';
+import { askBot } from "./api/typhoons";
 
 const TYPHOON_AGENCIES = ["Default", "JTWC", "JMA", "CMA", "HKO", "IMD", "KMA"];
 const MODELS = ["Per-point", "Nearest centroid"];
@@ -103,15 +103,7 @@ export function App() {
 
 
         <AiChatWidget
-          onAsk={async (question) => {
-            const res = await fetch("http://127.0.0.1:8000/chat", {
-              method: "POST", headers: {
-                'Content-Type': 'application/json'
-              }, body: JSON.stringify({ question })
-            });
-            const data = await res.json();
-            return data; // shown in the dialog
-          }}
+          onAsk={askBot}
         />
       </TyphoonDataContext.Provider>
     </div>
