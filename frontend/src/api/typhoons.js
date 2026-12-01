@@ -1,5 +1,45 @@
 const API_URL = import.meta.env.VITE_API_URL
 
+async function yearGetter() {
+    const url = `${API_URL}/year_getter`
+    try {
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+        });
+        if (!response.ok) {
+            throw new Error(`Response status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        return result;
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
+async function liveTyphoonNames() {
+    const url = `${API_URL}/get_live_typhoons_names`
+    try {
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+        });
+        if (!response.ok) {
+            throw new Error(`Response status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        return result;
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
 async function getAutoTrackData(name) {
     const url = `${API_URL}/get_live_typhoons?name=${name}`
     try {
@@ -135,4 +175,6 @@ export {
     getData,
     askBot,
     test,
+    yearGetter,
+    liveTyphoonNames,
 };

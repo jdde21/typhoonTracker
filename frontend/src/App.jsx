@@ -11,7 +11,7 @@ import AiChatWidget from "./components/AiChatWidget";
 import HideUI from "./components/utils/HideUi";
 export const TyphoonDataContext = createContext();
 import SliderPkg from 'react-slick';
-import { askBot } from "./api/typhoons";
+import { askBot, yearGetter, liveTyphoonNames } from "./api/typhoons";
 
 const TYPHOON_AGENCIES = ["Default", "JTWC", "JMA", "CMA", "HKO", "IMD", "KMA"];
 const MODELS = ["Per-point", "Nearest centroid"];
@@ -62,19 +62,12 @@ export function App() {
 
   const { data: year_range } = useQuery({
     queryKey: ["year_range"],
-    queryFn: async () => {
-      const res = await fetch("http://127.0.0.1:8000/year_getter");
-      // console.log("origin", await res.json());
-      return res.json();
-    }
+    queryFn: yearGetter
   });
 
   const { data: get_live_typhoons_names } = useQuery({
     queryKey: ["live_typhoons_names"],
-    queryFn: async () => {
-      const res = await fetch("http://127.0.0.1:8000/get_live_typhoons_names");
-      return res.json();
-    }
+    queryFn: liveTyphoonNames
   });
 
 
