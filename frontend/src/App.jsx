@@ -9,13 +9,16 @@ import NeighboringTyphoonsDrawer from "./components/TyphoonDrawer";
 import NeighborList from "./components/closestNeighbors/NeighborList";
 import AiChatWidget from "./components/AiChatWidget";
 import HideUI from "./components/utils/HideUi";
-export const TyphoonDataContext = createContext();
 import SliderPkg from 'react-slick';
 import { askBot, yearGetter, liveTyphoonNames } from "./api/typhoons";
+
 
 const TYPHOON_AGENCIES = ["Default", "JTWC", "JMA", "CMA", "HKO", "IMD", "KMA"];
 const MODELS = ["Per-point", "Nearest centroid"];
 const Slider = SliderPkg.default;
+
+export const TyphoonDataContext = createContext();
+
 export function App() {
 
   const settings = {
