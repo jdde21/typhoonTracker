@@ -10,3 +10,4 @@ backend/bin/
 backend/lib/
 backend/typhoons.csv
 backend/include
+.DS_Store
