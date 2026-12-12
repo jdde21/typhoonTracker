@@ -1,29 +1,52 @@
-# 📊 Prediction App
+# TYPHOON TRACER: DATA-DRIVEN TRACK FORECASTING FOR WESTERN PACIFIC BASIN TYPHOONS USING SUPERVISED MACHINE LEARNING REGRESSION MODELS
 
-A full-stack application that predicts typhoon tracks based on historical data on previous typhoons using K-Nearest Neighbor
+A full-stack web application that forecasts typhoon tracks in the Western Pacific Basin from historical storm data, comparing four supervised machine learning regression models.
+
 ---
 
 ## 🚀 Overview
 
-- This project is a web-based prediction system that allows users to input data and receive a computed prediction result. 
-- It combines a **React frontend** with a **Python (FastAPI) backend**, making it fast, interactive, and scalable.
-- Dataset used is from the International Best Track Archive for Climate Stewardship (IBTrACS)
+Typhoon Tracer lets users enter storm observations (i.e., latitude, longitude, and time gap) and returns a predicted track from the selected model. It pairs a **React frontend** with a **Python (FastAPI) backend**, so predictions are fast, interactive, and easy to extend.
+
+- **Data source:** International Best Track Archive for Climate Stewardship (IBTrACS), filtered to Western Pacific Basin storms.
+- **Models compared:** K-Nearest Neighbors (KNN), Nearest Centroid, Random Forest, and XGBoost.
+- **Goal:** Evaluate how well simple and ensemble supervised learning methods forecast typhoon movement from past best-track records.
+
+## 🤖 Machine Learning Models
+
+| Model | Type | Role in the Project |
+|---|---|---|
+| **K-Nearest Neighbors (KNN)** | Instance-based | Predicts the next position from the most similar historical track points |
+| **Nearest Centroid** | Prototype-based | Matches inputs to the closest class or cluster centroid, serving as a lightweight baseline |
+| **Random Forest** | Ensemble (bagging) | Averages many decision trees to capture non-linear patterns and reduce overfitting |
+| **XGBoost** | Ensemble (boosting) | Builds trees sequentially, each correcting the errors of the last, for high accuracy |
+
+## ✨ Features
+
+- Input storm parameters and get an instant track prediction
+- Choose between the four models and compare their outputs
+- Visualize the predicted track on a map
+- Predict tracks for past typhoons (e.g., Sinlaku) to check results against the best-track record
+
 ## 🛠️ Tech Stack
 
-**Frontend:**
+**Frontend**
 - React
 - JavaScript
-- CSS / Tailwind
+- CSS / Tailwind CSS
 
-**Backend:**
+**Backend**
 - Python
 - FastAPI
-- NumPy / Scikit-learn
+- NumPy
+- Scikit-learn
+- XGBoost
+
+**Data**
+- IBTrACS (International Best Track Archive for Climate Stewardship)
 
 ## 📸 Preview
 
-### Prediction for typhoon Sinlaku
-<img src="./screenshots/track2.png" width="600"/>
+### Prediction for Super Typhoon Rosal Compared with PAGASA Typhoon Bulletin
+<img src="./screenshots/comparison.png" width="600"/>
 
-### Random input
-<img src="./screenshots/track1.png" width="600"/>
