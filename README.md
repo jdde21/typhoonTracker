@@ -47,8 +47,6 @@ Typhoon Tracer lets users enter storm observations (i.e., latitude, longitude, a
 
 ## 📸 Preview
 
-### Prediction for Typhoon Sinlaku
-<img src="./screenshots/track2.png" width="600"/>
+### Prediction for Super Typhoon Rosal Compared with PAGASA Typhoon Bulletin
+<img src="./screenshots/comparison.png" width="600"/>
 
-### Prediction from Custom Input
-<img src="./screenshots/track1.png" width="600"/>
